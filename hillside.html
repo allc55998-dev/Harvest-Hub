@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hillside Garden — Local Foods</title>
+    <link rel="stylesheet" href="LocalFoods/style.css">
+    <style>
+        .farm-section {
+            padding: 2rem 0;
+        }
+
+        .farm-header {
+            background: linear-gradient(180deg, rgba(43, 147, 72, 0.05), transparent);
+            padding: 2rem 0 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .farm-header h2 {
+            margin: 0 0 0.5rem;
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .farm-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .farm-info h3 {
+            color: var(--accent);
+            margin-top: 1.5rem;
+        }
+
+        .farm-info p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .farm-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .farm-info li {
+            padding: 0.5rem 0;
+            color: #111827;
+        }
+
+        .farm-info li:before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .farm-stats {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+        }
+
+        .stat-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #ececec;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--accent-2);
+        }
+
+        .back-link:before {
+            content: "←";
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo"><a href="LocalFoods/index.html" style="text-decoration: none; color: inherit;">Harvest
+                    Hub</a></h1>
+            <nav class="nav">
+                <a href="LocalFoods/index.html">Home</a>
+                <a href="LocalFoods/index.html#foods">Foods</a>
+                <a href="LocalFoods/about.html">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="farm-header">
+            <div class="container">
+                <a href="LocalFoods/index.html" class="back-link">Back to Foods</a>
+                <h2>Hillside Garden</h2>
+                <p style="color: var(--muted); margin: 0.5rem 0 0;">Year-round Asian specialty vegetables and herbs grown in our sustainable greenhouse</p>
+            </div>
+        </section>
+
+        <section class="container farm-section">
+            <div class="farm-details">
+                <div class="farm-info">
+                    <h3>About Us</h3>
+                    <p>Hillside Garden is a specialty greenhouse farm dedicated to cultivating authentic Asian vegetables and herbs. Our state-of-the-art greenhouse facilities allow us to grow year-round varieties including bok choy, gai lan, Thai basil, and more. We combine traditional Asian farming knowledge with modern sustainable greenhouse technology to bring fresh, authentic ingredients to our community.</p>
+
+                    <h3>Our Specialty Crops</h3>
+                    <ul>
+                        <li>Bok Choy & Baby Bok Choy</li>
+                        <li>Gai Lan (Chinese Broccoli)</li>
+                        <li>Thai Basil & Asian Herbs</li>
+                        <li>Bitter Melon</li>
+                        <li>Lemongrass & Specialty Greens</li>
+                    </ul>
+
+                    <h3>Our Mission</h3>
+                    <p>We are committed to providing our community with authentic Asian vegetables that are fresh, flavorful, and sustainably grown. Our greenhouse operations ensure year-round availability of premium produce while minimizing environmental impact. We celebrate Asian culinary heritage by making hard-to-find specialty ingredients accessible to home cooks and restaurants alike.</p>
+                </div>
+
+                <div class="farm-stats">
+                    <h3 style="margin-top: 0; color: var(--accent);">Quick Facts</h3>
+                    <div class="stat-item">
+                        <div class="stat-label">Distance</div>
+                        <div class="stat-value">15 miles away</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Greenhouse Size</div>
+                        <div class="stat-value">18,000 sq ft</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Year Founded</div>
+                        <div class="stat-value">2008</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Specialty</div>
+                        <div class="stat-value">Asian Produce</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+        </footer>
+    </main>
+
+</body>
+
+</html>

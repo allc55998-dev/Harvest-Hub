@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Foods — Discover Local Produce Near You</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* filter controls */
+        .filters {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background: #fbfbfb;
+            border: 1px solid #ececec;
+            border-radius: 8px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto;
+        }
+
+        .search-bar::placeholder {
+            color: #999;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(43, 147, 72, 0.1);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter {
+            position: relative;
+        }
+
+        .filter .menu {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 0.25rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            min-width: 160px;
+            z-index: 20;
+        }
+
+        .menu.hidden {
+            display: none;
+        }
+
+        .menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.45rem 0.6rem;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .menu button:hover {
+            background: #f4f6f8;
+        }
+
+        .submenu {
+            padding-left: 0.5rem;
+        }
+
+        .filters .btn {
+            margin-right: 0.25rem;
+        }
+
+        .hero-image {
+            position: absolute;
+            left: -5%;
+            top: 50%;
+            width: 600px;
+            height: auto;
+            max-width: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Harvest Hub</a></h1>
+            <nav class="nav">
+                <a href="about.html">About Us</a>
+                <a href="#foods">Foods</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img src="../frontimage.jpg" alt="Fresh produce spilling from paper bag" class="hero-image">
+            <div class="container">
+                <h1>Welcome to Harvest Hub!</h1>
+                <p>A user friendly platform for helping you find locally grown produce!<br></p>
+                <div class="hero-actions">
+                    <button id="start-btn" class="btn primary">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="filters" class="container filters">
+            <h3>Filter Results</h3>
+
+            <div style="margin-bottom: 1rem;">
+                <input type="text" id="search-input" class="search-bar"
+                    placeholder="Search produce (e.g. apple, pumpkin, corn)..." />
+            </div>
+
+            <div class="filter-controls">
+                <div class="filter">
+                    <button id="distance-btn" class="btn outline" aria-expanded="false">Distance</button>
+                    <div id="distance-menu" class="menu hidden" role="menu" aria-hidden="true">
+                        <button data-distance="75">Within 75 miles</button>
+                        <button data-distance="100">Within 100 miles</button>
+                        <button data-distance="125">Within 125 miles</button>
+                        <button data-distance="150">Within 150 miles</button>
+                        <button data-distance="0">Clear distance</button>
+                    </div>
+                </div>
+
+                <div class="filter">
+                    <button id="type-btn" class="btn outline" aria-expanded="false">Type</button>
+                    <div id="type-menu" class="menu hidden" role="menu" aria-hidden="true">
+                        <div>
+                            <div class="submenu">
+                                <button data-produce="corn">Corn</button>
+                                <button data-produce="carrot">Carrot</button>
+                                <button data-produce="cabbage">Cabbage</button>
+                                <button data-produce="pepper">Pepper</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:0.25rem;">
+                            <div class="submenu">
+                                <button data-produce="apple">Apple</button>
+                                <button data-produce="blueberries">Blueberries</button>
+                                <button data-produce="pumpkin">Pumpkin</button>
+                                <button data-produce="squash">Squash</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:0.25rem;">
+                            <button data-produce="clear-all">Clear type filter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter">
+                    <button id="farm-btn" class="btn outline" aria-expanded="false">Farm</button>
+                    <div id="farm-menu" class="menu hidden" role="menu" aria-hidden="true">
+                        <button data-farm="green-valley">Green Valley Farm</button>
+                        <button data-farm="sunny-orchard">Sunny Orchard</button>
+                        <button data-farm="riverside-market">Riverside Market</button>
+                        <button data-farm="hillside-garden">Hillside Garden</button>
+                        <button data-farm="fresh-fields">Fresh Fields Co.</button>
+                        <button data-farm="harvest-grove">Harvest Grove</button>
+                        <button data-farm="0">Clear farm filter</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="foods" class="container">
+            <h3>Nearby Local Foods</h3>
+
+            <div id="food-list" class="grid">
+                <!-- sample items (with data attributes used by filter) -->
+                <a href="../greenvalley.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="10" data-type="fruit" data-produce="apple, blueberries"
+                        data-farm="green-valley" data-keywords="apples, bluberries">
+                        <img src="https://www.stockvault.net/data/2016/05/20/198888/preview16.jpg" alt="green-valley">
+                        <h4>Green Valley Farm</h4>
+                        <p>A local farm that specializes in organic produce.</p>
+                    </article>
+                </a>
+                <a href="../sunnyorchard.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="20" data-type="fruit" data-produce="pumpkin, squash"
+                        data-farm="sunny-orchard" data-keywords="pumpkins, squash">
+                        <img src="https://t4.ftcdn.net/jpg/02/21/34/43/360_F_221344370_divU4PPEj49VhfthdlnAxA3rD3TAzuZT.jpg"
+                            alt="sunny-orchard">
+                        <h4>Sunny Orchard</h4>
+                        <p>Family-owned Amish farm dedicated to growing the finest organic fruits and vegetables.</p>
+                    </article>
+                </a>
+                <a href="../riverside.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="15" data-type="veg" data-produce="corn, carrot"
+                        data-farm="riverside-market" data-keywords="corn, carrot">
+                        <img src="https://media.istockphoto.com/id/183682587/photo/stormy-sky-over-corn-field-in-american-countryside.jpg?s=612x612&w=0&k=20&c=-XROG3gIWrEqh92hxE9w3HYgRndgAGcYHeOjnP0MPw4="
+                            alt="riverside-market">
+                        <h4>Riverside Market</h4>
+                        <p>Bright and juicy — perfect for salads and sandwiches.</p>
+                    </article>
+                </a>
+                <a href="../hillside.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="15" data-type="veg" data-produce="cabbage, pepper"
+                        data-farm="hillside-garden" data-keywords="cabbage, pepper">
+                        <img src="https://cdn.prod.website-files.com/65696e115a35f03f3de93b22/665ed1fc02688fade9b0d318_uc.webp"
+                            alt="Hillside Garden">
+                        <h4>Hillside Garden</h4>
+                        <p>Bright and juicy — perfect for salads and sandwiches.</p>
+                    </article>
+                </a>
+
+                <a href="../fresh.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="15" data-type="veg, fruits" data-produce="apple, pepper"
+                        data-farm="fresh-fields" data-keywords="apple, pepper">
+                        <img src="https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJhcHBsZV9hcHBsZV90cmVlX2ZydWl0XzE3LWltYWdlLWt5Y2lkemNoLmpwZw.jpg"
+                            alt="fresh-fields">
+                        <h4>Fresh Fields Co.</h4>
+                        <p>Bright and juicy — perfect for salads and sandwiches.</p>
+                    </article>
+                </a>
+                <a href="../harvest.html" style="text-decoration: none; color: inherit;">
+                    <article class="card" data-distance="15" data-type="veg, fruits" data-produce="blueberries, pumpkin"
+                        data-farm="harvest-grove" data-keywords="blueberries, pumpkin">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Kalscheur%27s_Pumpkin_Patch_-_panoramio_-_Corey_Coyle_%281%29.jpg"
+                            alt="harvest-grove">
+                        <h4>Harvest Grove</h4>
+                        <p>Bright and juicy — perfect for salads and sandwiches.</p>
+                    </article>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+
+    </footer>
+
+    <script>
+        // Small demo interaction for the Start button
+        document.getElementById('start-btn').addEventListener('click', function () {
+            document.getElementById('foods').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Filter UI and logic using Produce and LocalProduce classes
+        (function () {
+            const distanceBtn = document.getElementById('distance-btn');
+            const distanceMenu = document.getElementById('distance-menu');
+            const typeBtn = document.getElementById('type-btn');
+            const typeMenu = document.getElementById('type-menu');
+            const farmBtn = document.getElementById('farm-btn');
+            const farmMenu = document.getElementById('farm-menu');
+            const searchInput = document.getElementById('search-input');
+
+            let selectedDistance = null; // number in miles
+            let selectedProduce = null; // e.g. 'apple' or 'veg' or 'fruit'
+            let selectedFarm = null; // farm name
+            let searchQuery = ''; // search keyword
+
+            function toggleMenu(btn, menu) {
+                const isOpen = !menu.classList.contains('hidden');
+                if (isOpen) {
+                    menu.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                    menu.setAttribute('aria-hidden', 'true');
+                } else {
+                    menu.classList.remove('hidden');
+                    btn.setAttribute('aria-expanded', 'true');
+                    menu.setAttribute('aria-hidden', 'false');
+                }
+            }
+
+            distanceBtn && distanceBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleMenu(distanceBtn, distanceMenu);
+                // close others
+                typeMenu.classList.add('hidden');
+                typeBtn && typeBtn.setAttribute('aria-expanded', 'false');
+                farmMenu.classList.add('hidden');
+                farmBtn && farmBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            typeBtn && typeBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleMenu(typeBtn, typeMenu);
+                distanceMenu.classList.add('hidden');
+                distanceBtn && distanceBtn.setAttribute('aria-expanded', 'false');
+                farmMenu.classList.add('hidden');
+                farmBtn && farmBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            farmBtn && farmBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleMenu(farmBtn, farmMenu);
+                distanceMenu.classList.add('hidden');
+                distanceBtn && distanceBtn.setAttribute('aria-expanded', 'false');
+                typeMenu.classList.add('hidden');
+                typeBtn && typeBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            // Close menus when clicking outside
+            document.addEventListener('click', function () {
+                distanceMenu.classList.add('hidden');
+                typeMenu.classList.add('hidden');
+                farmMenu.classList.add('hidden');
+                distanceBtn && distanceBtn.setAttribute('aria-expanded', 'false');
+                typeBtn && typeBtn.setAttribute('aria-expanded', 'false');
+                farmBtn && farmBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            // Distance selection
+            distanceMenu && distanceMenu.querySelectorAll('button[data-distance]').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const val = Number(btn.getAttribute('data-distance'));
+                    if (val === 0) selectedDistance = null; else selectedDistance = val;
+                    distanceBtn.textContent = selectedDistance ? `Within ${selectedDistance} mi` : 'Distance';
+                    distanceMenu.classList.add('hidden');
+                    distanceBtn.setAttribute('aria-expanded', 'false');
+                    applyFilters();
+                });
+            });
+
+            // Type & produce selection
+            typeMenu && typeMenu.querySelectorAll('button[data-filter], button[data-produce]').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const filter = btn.getAttribute('data-filter');
+                    const produce = btn.getAttribute('data-produce');
+                    if (filter) {
+                        // selecting broad type (veg/fruit)
+                        selectedProduce = filter && filter.toLowerCase(); // 'veg' or 'fruit'
+                        typeBtn.textContent = filter === 'veg' ? 'Vegetables' : 'Fruits';
+                    } else if (produce) {
+                        const p = produce && produce.toLowerCase();
+                        if (p === 'clear-veg' || p === 'clear-fruit' || p === 'clear-all') {
+                            selectedProduce = null;
+                            typeBtn.textContent = 'Type';
+                        } else {
+                            selectedProduce = p;
+                            // humanize label
+                            typeBtn.textContent = p.charAt(0).toUpperCase() + p.slice(1);
+                        }
+                    }
+                    typeMenu.classList.add('hidden');
+                    typeBtn.setAttribute('aria-expanded', 'false');
+                    applyFilters();
+                });
+            });
+
+            // Search input
+            searchInput && searchInput.addEventListener('input', function (e) {
+                searchQuery = e.target.value.toLowerCase().trim();
+                applyFilters();
+            });
+
+            // Farm selection
+            farmMenu && farmMenu.querySelectorAll('button[data-farm]').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const val = btn.getAttribute('data-farm');
+                    if (val === '0') {
+                        selectedFarm = null;
+                        farmBtn.textContent = 'Farm';
+                    } else {
+                        selectedFarm = val && val.toLowerCase();
+                        farmBtn.textContent = btn.textContent;
+                    }
+                    farmMenu.classList.add('hidden');
+                    farmBtn.setAttribute('aria-expanded', 'false');
+                    applyFilters();
+                });
+            });
+
+            function applyFilters() {
+                // Use class-based data with original filtering logic for better compatibility
+                const items = document.querySelectorAll('#food-list .card');
+
+                items.forEach(item => {
+                    const itemDistance = Number(item.dataset.distance || 999999);
+                    const itemTypeRaw = (item.dataset.type || '').toLowerCase();
+                    const itemProduceRaw = (item.dataset.produce || '').toLowerCase();
+                    const itemFarm = (item.dataset.farm || '').toLowerCase();
+                    const itemKeywords = (item.dataset.keywords || '').toLowerCase();
+                    const itemTitle = (item.querySelector('h4')?.textContent || '').toLowerCase();
+                    const itemDescription = (item.querySelector('p')?.textContent || '').toLowerCase();
+
+                    // Normalize lists (split on commas and trim)
+                    const itemTypeArray = itemTypeRaw.split(',').map(s => s.trim()).filter(Boolean);
+                    const itemProduceArray = itemProduceRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+                    let passDistance = true;
+                    if (selectedDistance) passDistance = itemDistance <= selectedDistance;
+
+                    let passType = true;
+                    if (selectedProduce) {
+                        if (selectedProduce === 'veg' || selectedProduce === 'fruit') {
+                            passType = itemTypeArray.includes(selectedProduce);
+                        } else {
+                            passType = itemProduceArray.includes(selectedProduce);
+                        }
+                    }
+
+                    let passFarm = true;
+                    if (selectedFarm) passFarm = itemFarm === selectedFarm;
+
+                    let passSearch = true;
+                    if (searchQuery) {
+                        passSearch = itemKeywords.includes(searchQuery) || itemTitle.includes(searchQuery) || itemDescription.includes(searchQuery) || itemProduceArray.some(p => p.includes(searchQuery));
+                    }
+
+                    // Target the parent anchor element if it exists
+                    const parentLink = item.closest('a');
+                    const elementToToggle = parentLink || item;
+
+                    if (passDistance && passType && passFarm && passSearch) {
+                        elementToToggle.style.display = '';
+                    } else {
+                        elementToToggle.style.display = 'none';
+                    }
+                });
+                console.log(`Filter applied: distance=${selectedDistance}, type=${selectedProduce}, farm=${selectedFarm}, search="${searchQuery}"`);
+            }
+
+        })();
+        /*!!!!!!!!!!!!!!!!!!*/
+    </script>
+</body>
+
+</html>

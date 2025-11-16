@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>About — Local Foods</title>
+	<link rel="stylesheet" href="style.css">
+	<style>
+		.about-header {
+			background: linear-gradient(180deg, rgba(43, 147, 72, 0.05), transparent);
+			padding: 2rem 0 1.5rem 0;
+			margin-bottom: 2rem;
+		}
+
+		/* Ensure header content lines up with left column content */
+		.about-header .container {
+			text-align: left;
+		}
+
+		.about-header h2 {
+			margin: 0 0 0.5rem;
+			font-size: 2rem;
+			color: var(--accent);
+			font-weight: 700;
+		}
+
+		.about-header p {
+			margin: 0.5rem 0 0;
+			color: var(--muted);
+			font-size: 1.05rem;
+			text-align: left;
+		}
+
+		.about-section {
+			padding: 2rem 0;
+		}
+
+		.about-content {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 3rem;
+		}
+
+		.about-section h3 {
+			color: var(--accent);
+			font-size: 1.3rem;
+			margin-top: 0;
+		}
+
+		.about-section p {
+			color: var(--muted);
+			line-height: 1.7;
+			margin-bottom: 1rem;
+		}
+
+		.about-section ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.about-section li {
+			padding: 0.75rem 0;
+			color: #111827;
+			line-height: 1.6;
+		}
+
+		.about-section li:before {
+			content: "✓ ";
+			color: var(--accent);
+			font-weight: bold;
+			margin-right: 0.75rem;
+		}
+
+		.benefits-box {
+			background: var(--card);
+			padding: 2rem;
+			border-radius: var(--radius);
+			box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+		}
+
+		.benefits-box h3 {
+			margin-top: 0;
+		}
+
+		@media (max-width: 900px) {
+			.about-content {
+				grid-template-columns: 1fr;
+				gap: 2rem;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<script src="produce.js"></script>
+	<header class="site-header">
+		<div class="container">
+			<h1 class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Harvest Hub</a></h1>
+			<nav class="nav">
+				<a href="index.html">Home</a>
+				<a href="index.html#foods">Foods</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="about-header">
+			<div class="container">
+				<h2>About Us</h2>
+				<p>Connecting local farms to your table</p>
+			</div>
+		</section>
+
+		<section class="container about-section">
+			<div class="about-content">
+				<div>
+					<h3>Our Mission</h3>
+					<p>HarvestHub is a platform that connects local small business farms to you! From orchard grown
+						apples, to family-owned pumpkin patches, to picking your own blueberries, HarvestHub helps you
+						travel off the beaten path to find hidden gems in your area that you would've never known about.
+					</p>
+				</div>
+
+				<div class="benefits-box">
+					<h3>What is Locavorism?</h3>
+					<p>Locavorism is the practice of buying and consuming food that are produced locally.</p>
+				</div>
+			</div>
+
+			<hr style="border: none; border-top: 1px solid #ececec; margin: 3rem 0;">
+
+			<div>
+				<h3>Why Choose Local?</h3>
+				<p>Choosing locally grown produce will:</p>
+				<ul>
+					<li>Boost local economies, through supporting local farmers and businesses</li>
+					<li>Provide shorter travel distances between producers and consumers, increasing nutrition</li>
+					<li>Reduce carbon footprint, through decreased emissions from transportation</li>
+					<li>Build community, by connecting consumers with local farmers</li>
+				</ul>
+			</div>
+		</section>
+
+		<footer class="site-footer">
+
+		</footer>
+	</main>
+
+</body>
+
+</html>

@@ -1,0 +1,258 @@
+:root {
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --accent: #2b9348;
+    --accent-2: #117a65;
+    --muted: #6b7280;
+    --radius: 8px;
+    --max-width: 1000px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+    background: var(--bg);
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+.site-header {
+    background: linear-gradient(90deg, #fff 0%, #f1f5f9 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.25rem;
+    margin: 0
+}
+
+.nav a {
+    margin-left: 1rem;
+    color: var(--muted);
+    text-decoration: none
+}
+
+.nav a:hover {
+    color: var(--accent-2)
+}
+
+.hero {
+    padding: 3.5rem 0 1.5rem 0;
+    background: linear-gradient(180deg, rgba(43, 147, 72, 0.05), transparent);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(-1);
+    width: 100%;
+    height: auto;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Right-align hero content and increase spacing between elements */
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    margin: 0 0 .5rem;
+    font-size: 3rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero h2,
+.hero p {
+    text-align: right;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.hero h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.75rem
+}
+
+.hero p {
+    margin: 0 0 1rem;
+    color: var(--muted)
+}
+
+.hero-actions {
+    display: flex;
+    gap: .5rem;
+    align-items: center
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .6rem .9rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #fff
+}
+
+.btn.outline {
+    background: transparent;
+    border-color: var(--accent);
+    color: var(--accent)
+}
+
+.about {
+    padding-top: 1rem;
+    padding-bottom: 1rem
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+    display: flex;
+    flex-direction: column
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block
+}
+
+.card h4 {
+    margin: 0.75rem 1rem 0.25rem;
+    font-size: 1.05rem
+}
+
+.card p {
+    margin: 0 1rem 1rem;
+    color: var(--muted);
+    font-size: .95rem
+}
+
+.contact {
+    padding-top: 1rem;
+    padding-bottom: 2rem
+}
+
+.contact-form {
+    display: grid;
+    gap: .5rem;
+    max-width: 520px
+}
+
+.contact-form label {
+    font-size: .9rem;
+    color: var(--muted)
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: .6rem .75rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px
+}
+
+.site-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+    margin-top: 2rem;
+    background: #fff
+}
+
+/* Responsive */
+@media (max-width:900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media (max-width:640px) {
+    .site-header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem
+    }
+
+    .nav a {
+        margin-left: 0;
+        margin-right: .75rem
+    }
+
+    .hero h2 {
+        font-size: 1.25rem
+    }
+
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .card img {
+        height: 200px
+    }
+}
+
+/* Small helpers */
+.muted {
+    color: var(--muted)
+}
+
+/* Hero button styling */
+.hero .btn.primary {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}

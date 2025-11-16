@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riverside Market — Local Foods</title>
+    <link rel="stylesheet" href="LocalFoods/style.css">
+    <style>
+        .farm-section {
+            padding: 2rem 0;
+        }
+
+        .farm-header {
+            background: linear-gradient(180deg, rgba(43, 147, 72, 0.05), transparent);
+            padding: 2rem 0 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .farm-header h2 {
+            margin: 0 0 0.5rem;
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .farm-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .farm-info h3 {
+            color: var(--accent);
+            margin-top: 1.5rem;
+        }
+
+        .farm-info p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .farm-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .farm-info li {
+            padding: 0.5rem 0;
+            color: #111827;
+        }
+
+        .farm-info li:before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .farm-stats {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+        }
+
+        .stat-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #ececec;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--accent-2);
+        }
+
+        .back-link:before {
+            content: "←";
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo"><a href="LocalFoods/index.html" style="text-decoration: none; color: inherit;">Harvest
+                    Hub</a></h1>
+            <nav class="nav">
+                <a href="LocalFoods/index.html">Home</a>
+                <a href="LocalFoods/index.html#foods">Foods</a>
+                <a href="LocalFoods/about.html">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="farm-header">
+            <div class="container">
+                <a href="LocalFoods/index.html" class="back-link">Back to Foods</a>
+                <h2>Riverside Market</h2>
+                <p style="color: var(--muted); margin: 0.5rem 0 0;">Premium corn and corn products at bulk discount prices from our family farm</p>
+            </div>
+        </section>
+
+        <section class="container farm-section">
+            <div class="farm-details">
+                <div class="farm-info">
+                    <h3>About Us</h3>
+                    <p>Riverside Market specializes in high-quality corn production with a focus on bulk sales and value. Located along the scenic riverside, our family farm has been dedicated to growing sweet corn and field corn for decades. We offer competitive bulk pricing for businesses, restaurants, and community groups without compromising on quality.</p>
+
+                    <h3>Our Products</h3>
+                    <ul>
+                        <li>Fresh Sweet Corn (Bulk Discount)</li>
+                        <li>Corn Meal & Flour</li>
+                        <li>Popcorn Kernels</li>
+                        <li>Corn Tortillas</li>
+                        <li>Frozen Corn Products</li>
+                    </ul>
+
+                    <h3>Our Mission</h3>
+                    <p>We believe in making quality corn products accessible to everyone through bulk pricing and direct farm sales. Every bushel represents our dedication to sustainable corn farming practices and supporting local food systems. We partner with restaurants, retailers, and community organizations to bring affordable, fresh corn to our region.</p>
+                </div>
+
+                <div class="farm-stats">
+                    <h3 style="margin-top: 0; color: var(--accent);">Quick Facts</h3>
+                    <div class="stat-item">
+                        <div class="stat-label">Distance</div>
+                        <div class="stat-value">15 miles away</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Farm Size</div>
+                        <div class="stat-value">200+ acres</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Year Founded</div>
+                        <div class="stat-value">1978</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Specialty</div>
+                        <div class="stat-value">Bulk Corn Sales</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+        </footer>
+    </main>
+
+</body>
+
+</html>
